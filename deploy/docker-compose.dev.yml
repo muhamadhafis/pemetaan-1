@@ -1,0 +1,15 @@
+# Override khusus development lokal: expose port hanya pada 127.0.0.1
+# Jalankan dengan: make infra-up (Postgres + SeaweedFS) atau make infra-photon
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+  seaweedfs:
+    ports:
+      - "127.0.0.1:8333:8333"
+      - "127.0.0.1:8888:8888"
+
+  photon:
+    ports:
+      - "127.0.0.1:2322:2322"

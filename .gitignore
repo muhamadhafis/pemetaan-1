@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+deploy/.env
+deploy/seaweedfs/s3.prod.json
+
+# Large local spatial assets & dumps
+wilayah_indonesia_lite.sql.gz
+*.sql.gz
+data/
+backups/
+
+# Go build outputs
+backend/bin/
+backend/tmp/
+*.test
+coverage.out
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+.playwright-cli/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

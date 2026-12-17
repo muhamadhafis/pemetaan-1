@@ -1,0 +1,50 @@
+{$APP_DOMAIN:localhost} {
+	# Header keamanan standar + izinkan Geolocation & Screen Wake Lock hanya untuk origin sendiri
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), screen-wake-lock=(self), camera=(self)"
+		-Server
+	}
+
+	# Healthcheck tanpa auth
+	handle /healthz {
+		reverse_proxy api:8080
+	}
+
+	# SSE Live Updates: matikan buffering agar event masuk seketika
+	handle /api/v1/events {
+		reverse_proxy api:8080 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+			}
+		}
+	}
+
+	# Backend API Go + Chi
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	# Basemap PMTiles, Fonts (.pbf), & Sprites — dilindungi auth internal via forward_auth
+	# Tidak dikompres ulang agar HTTP Range Requests untuk .pmtiles bekerja optimal
+	handle /basemap/* {
+		forward_auth api:8080 {
+			uri /api/v1/auth/check
+		}
+		uri strip_prefix /basemap
+		root * /srv/basemap
+		header Cache-Control "private, max-age=86400"
+		file_server
+	}
+
+	# Frontend SPA (Vite React TS build)
+	handle {
+		root * /srv/frontend
+		encode zstd gzip
+		try_files {path} /index.html
+		file_server
+	}
+}
