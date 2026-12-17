@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root,
+:root[data-theme="light"] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-floating: rgba(255, 255, 255, 0.9);
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --fg-primary: #0f172a;
+  --fg-secondary: #475569;
+  --fg-muted: #64748b;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ccfbf1;
+  --accent-fg: #ffffff;
+  --signal-ok: #047857;
+  --signal-warn: #b45309;
+  --signal-info: #0369a1;
+  --signal-danger: #be123c;
+  --map-ocean: #dbeafe;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0b1220;
+  --bg-surface: #111b2e;
+  --bg-subtle: #18253d;
+  --bg-floating: rgba(17, 27, 46, 0.9);
+  --border-default: #1e293b;
+  --border-strong: #334155;
+  --fg-primary: #f1f5f9;
+  --fg-secondary: #cbd5e1;
+  --fg-muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent-fg: #042f2e;
+  --signal-ok: #10b981;
+  --signal-warn: #f59e0b;
+  --signal-info: #38bdf8;
+  --signal-danger: #fb7185;
+  --map-ocean: #0c1a2e;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--bg-floating);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-default) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
